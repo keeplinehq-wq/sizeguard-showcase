@@ -24,6 +24,30 @@ The original project included:
 - A data model and Shopify-integrated application.
 - A separate, read-only operations agent for public storefront research and monitoring.
 
+## Product gallery
+
+Original product materials and application screenshots from the Shopify listing. The screenshots use demonstration-store data, not customer results.
+
+![SizeGuard promotional image](assets/sizeguard-hero.webp)
+
+### Inventory dashboard
+
+![SizeGuard inventory dashboard](assets/sizeguard-dashboard.webp)
+
+Automatic size-run monitoring combines Shopify inventory with a 60-day order-demand window. The snapshot highlights variants analyzed, size runs, exceptions and unavailable demand. Scoring is deterministic, and Shopify access is read-only.
+
+### Actionable inventory exceptions
+
+![SizeGuard size-run exception example](assets/sizeguard-alert-example.webp)
+
+In this demonstration, size L accounts for 40% of observed demand but has no available inventory. The application surfaces the exception alongside demand share, days of cover and reorder guidance for each size.
+
+### Store-specific email alerts
+
+![SizeGuard email alert settings](assets/sizeguard-settings.webp)
+
+Merchants could configure an alert destination, enable or disable email notifications and send a test email. The test email address and store identifier are redacted for this public showcase.
+
 ## Technical architecture
 
 | Component | Technology / approach |
@@ -63,7 +87,7 @@ See [technical notes and development history](docs/development-history.md) for a
 - [Original Shopify App Store listing](https://apps.shopify.com/kipline-sizeguard-app) — historical reference; installation may no longer be available.
 - [Historical product listing](https://pickyourapp.com/products/kipline-sizeguard-app) — third-party catalog reference; availability may change.
 
-The original production repository remains private. This public showcase deliberately excludes credentials, customer data, private configurations and proprietary production code. Original application screenshots are not included because the image files have not been recovered.
+The original production repository remains private. This public showcase deliberately excludes credentials, customer data, private configurations and proprietary production code. The gallery contains original historical product materials and screenshots using demonstration data; test-store identifiers have been redacted.
 
 ## What I learned
 
