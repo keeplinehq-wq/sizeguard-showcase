@@ -1,0 +1,54 @@
+name: Import historical SizeGuard gallery
+on:
+  push:
+    paths:
+      - '.github/workflows/import-showcase-assets.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and sanitize historical images
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from io import BytesIO
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageDraw
+          base = 'https://cdn.shopify.com/app-store/listing_images/84e48ba7b8d2240aa047ee623f0c5fa4/'
+          images = {
+              'sizeguard-hero.webp': 'promotional_image/CLPK-fnG85YDEAE%3D.png',
+              'sizeguard-dashboard.webp': 'desktop_screenshot/CK2hmPrA85YDEAE%3D.png',
+              'sizeguard-alert-example.webp': 'desktop_screenshot/CM-movrA85YDEAE%3D.png',
+              'sizeguard-settings.webp': 'desktop_screenshot/CPzvrPrA85YDEAE%3D.png'
+          }
+          Path('assets').mkdir(exist_ok=True)
+          for name, suffix in images.items():
+              request = Request(base + suffix, headers={'User-Agent': 'Mozilla/5.0'})
+              with urlopen(request, timeout=20) as response:
+                  raw = response.read(10_000_000)
+              im = Image.open(BytesIO(raw)).convert('RGB')
+              if im.width * 9 != im.height * 16:
+                  raise ValueError('Unexpected image proportions: ' + name)
+              im = im.resize((1600, 900), Image.Resampling.LANCZOS)
+              if name == 'sizeguard-settings.webp':
+                  draw = ImageDraw.Draw(im)
+                  draw.rectangle((108, 370, 530, 405), fill='white')
+                  draw.rectangle((1081, 264, 1516, 299), fill='white')
+                  draw.text((117, 380), '[test email redacted]', fill='#333333')
+                  draw.text((1090, 273), '[test store redacted]', fill='#333333')
+              im.save(Path('assets') / name, 'WEBP', quality=95)
+          PY
+      - name: Commit gallery assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/sizeguard-*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "Add historical SizeGuard product screenshots"
+            git push
+          fi
