@@ -27,4 +27,4 @@ The application manifest identifies React, React Router, TypeScript, Shopify App
 
 ## Publication boundaries
 
-No API keys, environment files, store identifiers, merchant records, contact information, credentials, production data, or original code are included. No commercial performance or inventory improvement metrics are claimed. The original product screenshots have not been recovered and are not recreated or presented as authentic screenshots.
+No API keys, environment files, store identifiers, merchant records, contact information, credentials, production data, or original code are included. No commercial performance or inventory improvement metrics are claimed. The public gallery contains the original historical Shopify listing images and demonstration screenshots. Test email and store identifiers have been redacted in the settings screenshot.
